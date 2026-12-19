@@ -29,7 +29,7 @@ Bu klasördeki son değişiklikler henüz canlı sürüme aktarılmadı.
 
 Figma wireframe: https://www.figma.com/design/WQbVlEQhopTHyQTLHRhBau/PatiBesin---Wireframe?node-id=9-2&t=8BzoQcYiKegfNRLq-1
 
-GitHub deposu: https://github.com/Umitfkrl/PatiBesin (şu anda özel).
+GitHub deposu: https://github.com/Umitfkrl/PatiBesin
 
 ## Kaynaklar
 
