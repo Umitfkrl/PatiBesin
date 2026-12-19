@@ -24,8 +24,10 @@ PHP 8.6.1 ile yerel testte geçerli POST özeti ve kayıt, geçersiz POST için 
 
 ## Bağlantılar
 
+Canlı ön yüz (GitHub Pages): https://umitfkrl.github.io/PatiBesin/ — Bu statik yayında PHP form işlemi çalışmaz.
+
 Önceden yayınlanmış sürüm: https://patibesin.page.gd/
-Bu klasördeki son değişiklikler henüz canlı sürüme aktarılmadı.
+Bu klasördeki son değişiklikler henüz bu eski yayına aktarılmadı.
 
 Figma wireframe: https://www.figma.com/design/WQbVlEQhopTHyQTLHRhBau/PatiBesin---Wireframe?node-id=9-2&t=8BzoQcYiKegfNRLq-1
 
