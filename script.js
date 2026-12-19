@@ -94,3 +94,5 @@ document.addEventListener('DOMContentLoaded', function () {
     // Tüm alanlar geçerliyse preventDefault çağrılmaz; tarayıcı formu POST ile islem.php dosyasına gönderir.
   });
 });
+// GitHub Pages statik önizlemedir; PHP form gönderimi yalnızca PHP sunucusunda çalışır.
+if (location.hostname.endsWith('.github.io')) document.addEventListener('DOMContentLoaded', () => { const form = document.getElementById('iletisimForm'); if (!form) return; const note = document.createElement('p'); note.textContent = 'Bu statik önizlemede form gönderilmez. PHP ile çalıştırma için README dosyasına bakın.'; form.prepend(note); form.addEventListener('submit', (event) => { if (!event.defaultPrevented) { event.preventDefault(); document.getElementById('formGenelHata').textContent = 'Bu önizlemede gönderim kapalıdır; PHP sunucusu gerekir.'; } }); });
