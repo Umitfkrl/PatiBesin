@@ -14,7 +14,7 @@ JavaScript tema geçişi, karakter sayacı ve form doğrulaması sağlar. Form P
 
 PHP kuruluysa proje klasöründe `php -S localhost:8000` çalıştırıp http://localhost:8000/ adresini açın.
 
-PHP komutu bu bilgisayarda bulunamadığı için sunucu tarafı henüz test edilmedi.
+PHP 8.6.1 ile yerel testte geçerli POST özeti ve kayıt, geçersiz POST için 422 yanıtı ve POST dışı istek yönlendirmesi doğrulandı. Test verileri proje kopyasında kullanıldı.
 
 ## Ekran görüntüleri
 
