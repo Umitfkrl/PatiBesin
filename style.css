@@ -1405,3 +1405,6 @@ address { font-style: normal; }
   .alt-giris-ikon { display: none; }
   .giris-alani .buton { padding: 10px 12px; font-size: 13px; white-space: nowrap; }
 }
+
+/* Dar ekranda görsel üzerindeki kartların üst üste gelmesini önler. */
+@media (max-width: 480px) { .sag-ust { top: 8px; right: 0; } .sol-alt { bottom: 8px; left: 0; } }
