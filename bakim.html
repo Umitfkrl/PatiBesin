@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<!-- Tarayıcıya bu belgenin güncel HTML5 standartlarında yazıldığını söyler -->
+<html lang="tr">
+<head>
+  <!-- Türkçe karakterlerin (ş, ğ, ü, ö, ç, ı) bozuk çıkmaması için karakter kodlaması -->
+  <meta charset="UTF-8">
+  <!-- Sitenin telefon ve tablet ekranlarına göre otomatik ölçeklenmesi için gerekli ayar -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Tarayıcı sekmesinde görünecek sayfa başlığı -->
+  <title>Bakım Önerileri - Patibesin</title>
+  
+  <!-- Google Fonts sunucularına önceden bağlanarak yazı tiplerinin hızlı açılmasını sağlar -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Tasarımda kullandığımız DM Sans (düz metinler) ve Manrope (başlıklar) fontlarını sayfaya çeker -->
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Sitenin tüm renk ve yerleşim kurallarını tutan ortak style.css dosyamızı bağlıyoruz -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ==================== ÜST MENÜ (NAVBAR) ==================== -->
+  <!-- Sayfa aşağı kaydırılsa bile üstte yapışık kalan menü çubuğu -->
+  <header class="ust-menu">
+    <!-- İçeriği ortalayan ve logo, linkler, butonu yan yana dizen kapsayıcı -->
+    <div class="kapsayici menu-ic">
+      
+      <!-- Tıklanınca ana sayfaya (index.html) götüren marka logosu -->
+      <a href="index.html" class="logo">
+        <span class="logo-ikon">🐾</span>
+        <!-- "besin" kelimesini turuncu yapmak için ayrı bir span etiketi kullandık -->
+        <span>pati<span class="turuncu-yazi">besin</span></span>
+      </a>
+
+      <!-- Diğer sayfalara geçiş linkleri ("aktif" sınıfı Bakım sayfasında olduğumuz için burada) -->
+      <nav class="linkler">
+        <a href="index.html">Ana Sayfa</a>
+        <a href="beslenme.html">Beslenme</a>
+        <a href="saglik.html">Sağlık</a>
+        <a href="bakim.html" class="aktif">Bakım</a>
+        <a href="dostunu-tanit.html">Dostunu Tanıt</a>
+        <a href="iletisim.html">İletişim</a>
+      </nav>
+
+      <!-- Sağ üst köşedeki yeşil profil oluşturma butonu -->
+      <a href="dostunu-tanit.html" class="buton yesil-buton">Profil Oluştur →</a>
+    </div>
+  </header>
+
+  <!-- ==================== ALT SAYFA GİRİŞ ALANI ==================== -->
+  <!-- Sayfanın konusunu özetleyen hafif koyu krem renkli üst vitrin şeridi -->
+  <section class="alt-sayfa-giris">
+    <div class="kapsayici alt-giris-ic">
+      <!-- Sol taraftaki kategori etiketi, ana başlık ve açıklama metni -->
+      <div>
+        <span class="ust-etiket">BAKIM ÖNERİLERİ</span>
+        <h1>Sevgiyle yapılan bakım fark yaratır</h1>
+        <p>Evde kolayca uygulayabileceğiniz bakım rutinleriyle dostunuzun konforunu artırın.</p>
+      </div>
+      <!-- Sağ taraftaki organik şekilli büyük parıltı ikonu -->
+      <div class="alt-giris-ikon">✨</div>
+    </div>
+  </section>
+
+  <!-- ==================== 2x2 BAKIM RUTİNİ KARTLARI ==================== -->
+  <section class="kapsayici bolum-bosluk">
+    <!-- Kartları 2 sütun halinde yan yana dizen ızgara (grid) yapısı -->
+    <div class="ikili-izgara">
+      
+      <!-- 1. Kart: Tüy Bakımı (Sol tarafı turuncu büyük ikon kutusu, sağ tarafı yazı) -->
+      <article class="bakim-karti">
+        <div class="bakim-gorsel turuncu-kutu">✨</div>
+        <div>
+          <span class="ust-etiket">HAFTADA 2–3 KEZ</span>
+          <h3>Tüy Bakımı</h3>
+          <p>Düzenli tarama, doğru şampuan seçimi ve mevsimsel tüy dökümü yönetimi.</p>
+          <a href="#" class="yesil-link">Rutini keşfet →</a>
+        </div>
+      </article>
+
+      <!-- 2. Kart: Diş Temizliği (Sol tarafı yeşil büyük ikon kutusu, sağ tarafı yazı) -->
+      <article class="bakim-karti">
+        <div class="bakim-gorsel yesil-kutu">🦷</div>
+        <div>
+          <span class="ust-etiket">GÜNDE 1 KEZ</span>
+          <h3>Diş Temizliği</h3>
+          <p>Ağız kokusu, plak ve diş eti sorunlarını önleyen kolay bakım rutini.</p>
+          <a href="#" class="yesil-link">Rutini keşfet →</a>
+        </div>
+      </article>
+
+      <!-- 3. Kart: Tırnak Bakımı (Sol tarafı sarı büyük ikon kutusu, sağ tarafı yazı) -->
+      <article class="bakim-karti">
+        <div class="bakim-gorsel sari-kutu">✂️</div>
+        <div>
+          <span class="ust-etiket">3–4 HAFTADA BİR</span>
+          <h3>Tırnak Bakımı</h3>
+          <p>Güvenli kesim teknikleri ve doğru ekipman seçimi için adım adım rehber.</p>
+          <a href="#" class="yesil-link">Rutini keşfet →</a>
+        </div>
+      </article>
+
+      <!-- 4. Kart: Günlük Rutin (Sol tarafı açık mavi büyük ikon kutusu, sağ tarafı yazı) -->
+      <article class="bakim-karti">
+        <div class="bakim-gorsel mavi-kutu">💧</div>
+        <div>
+          <span class="ust-etiket">HER GÜN</span>
+          <h3>Günlük Rutin</h3>
+          <p>Su, aktivite, dinlenme ve genel kontrolü kapsayan basit bir bakım listesi.</p>
+          <a href="#" class="yesil-link">Rutini keşfet →</a>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ==================== HAFTALIK KONTROL LİSTESİ ==================== -->
+  <!-- Sol tarafta açıklama, sağ tarafta 4 numaralı kontrol adımı bulunan koyu krem kutu -->
+  <section class="kapsayici">
+    <div class="kontrol-kutusu">
+      <!-- Sol taraf: Başlık ve kısa açıklama -->
+      <div>
+        <span class="ust-etiket">HAFTALIK KONTROL</span>
+        <h2>5 dakikalık pati kontrolü</h2>
+        <p>Her hafta aynı gün kısa bir genel kontrol yaparak değişimleri erkenden fark edebilirsiniz.</p>
+      </div>
+      <!-- Sağ taraf: Sıralı liste (ol) etiketiyle 2x2 kutucuklar halinde 4 kontrol adımı -->
+      <ol class="adim-listesi">
+        <li><span class="adim-no">1</span> Göz ve kulakları kontrol et</li>
+        <li><span class="adim-no">2</span> Tüy ve deriyi incele</li>
+        <li><span class="adim-no">3</span> Pati ve tırnaklara bak</li>
+        <li><span class="adim-no">4</span> Ağız ve diş etlerini gözle</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ==================== EN ALT BÖLÜM (FOOTER) ==================== -->
+  <!-- Sayfanın en altındaki koyu orman yeşili bilgi alanı -->
+  <footer class="alt-bolum">
+    <div class="kapsayici">
+      <!-- İçeriği 4 sütuna bölen ızgara yapısı -->
+      <div class="footer-izgara">
+        
+        <!-- 1. Sütun: Beyaz logo, kısa açıklama ve sosyal medya kutucukları -->
+        <div>
+          <a href="index.html" class="logo beyaz-logo">
+            <span class="logo-ikon">🐾</span>
+            <span>pati<span class="turuncu-yazi">besin</span></span>
+          </a>
+          <p class="footer-aciklama">Minik dostların sağlıklı, mutlu ve uzun bir yaşam sürmesi için güvenilir rehberin.</p>
+          <!-- Sosyal medya ikon linkleri -->
+          <div class="sosyal-ikonlar">
+            <a href="#">ig</a>
+            <a href="#">f</a>
+            <a href="#">▶</a>
+          </div>
+        </div>
+
+        <!-- 2. Sütun: Rehber sayfalarının hızlı geçiş linkleri -->
+        <div class="footer-kolon">
+          <h4>Keşfet</h4>
+          <a href="beslenme.html">Beslenme</a>
+          <a href="saglik.html">Sağlık</a>
+          <a href="bakim.html">Bakım</a>
+        </div>
+
+        <!-- 3. Sütun: Kurumsal sayfa linkleri -->
+        <div class="footer-kolon">
+          <h4>Patibesin</h4>
+          <a href="dostunu-tanit.html">Dostunu Tanıt</a>
+          <a href="iletisim.html">İletişim</a>
+          <a href="iletisim.html">Hakkımızda</a>
+        </div>
+
+        <!-- 4. Sütun: E-posta bülteni kayıt formu -->
+        <div class="footer-kolon">
+          <h4>Pati postası</h4>
+          <p class="footer-aciklama">Yeni rehberlerden ve bakım önerilerinden haberdar ol.</p>
+          <!-- Yan yana duran e-posta giriş kutusu ve turuncu gönder butonu -->
+          <form class="bulten-form">
+            <input type="email" placeholder="E-posta adresin" required>
+            <button type="submit">→</button>
+          </form>
+        </div>
+
+      </div>
+
+      <!-- En alttaki ince çizgi ve telif hakkı satırı -->
+      <div class="telif-satiri">
+        <span>© 2025 Patibesin. Tüm hakları saklıdır.</span>
+        <!-- Gizlilik ve kullanım koşulları linkleri -->
+        <div>
+          <a href="#">Gizlilik</a>
+          <a href="#">Kullanım Koşulları</a>
+        </div>
+        <span>Sevgiyle, patiler için hazırlandı.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>

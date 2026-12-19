@@ -1,0 +1,5 @@
+# Bu Apache kuralı kayitlar.txt dosyasının ziyaretçiler tarafından tarayıcıdan açılmasını engeller.
+# Mesaj kayıtlarının tarayıcı üzerinden doğrudan okunmasını engeller.
+<Files "kayitlar.txt">
+    Require all denied
+</Files>

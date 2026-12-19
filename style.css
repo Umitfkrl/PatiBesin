@@ -1,0 +1,1407 @@
+/* ==================== GENEL RENK VE YAZI AYARLARI ==================== */
+/* Sitede sık kullandığımız renkleri tek bir yerde tanımladık ki değiştirmek kolay olsun */
+:root {
+  --krem: #fff9f0;
+  --krem-koyu: #f1eadf;
+  --yesil: #477a56;
+  --yesil-koyu: #2f5b3d;
+  --yesil-acik: #dce9df;
+  --turuncu: #f4a261;
+  --turuncu-acik: #fde6d2;
+  --yazi-koyu: #24352a;
+  --yazi-gri: #657168;
+  --beyaz: #fffefa;
+}
+
+/* Tarayıcının kendi kenar boşluklarını sıfırlayıp kutuların şişmesini önlüyoruz */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Menüdeki linklere tıklayınca sayfanın aniden atlamak yerine yumuşakça kaymasını sağlar */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Sayfanın genel arka plan rengini, yazı tipini ve satır aralığını belirler */
+body {
+  font-family: 'DM Sans', sans-serif;
+  background-color: var(--krem);
+  color: var(--yazi-koyu);
+  line-height: 1.6;
+}
+
+/* Tüm başlık etiketlerine (h1, h2, h3, h4) daha modern olan Manrope yazı tipini verir */
+h1, h2, h3, h4 {
+  font-family: 'Manrope', sans-serif;
+}
+
+/* Linklerin altındaki klasik mavi çizgiyi kaldırır ve kendi rengini almasını sağlar */
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* İçeriğin çok geniş ekranlarda sağa sola dağılmaması için ortalayan ana kutu */
+.kapsayici {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ==================== ORTAK BUTON TASARIMLARI ==================== */
+/* Sitedeki tüm butonların temel duruşu (yazı ve ikonu yan yana ortalar) */
+.buton {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 22px;
+  border-radius: 14px;
+  font-weight: 700;
+  font-size: 14px;
+  transition: 0.2s; /* Hover (üzerine gelme) efektinin yumuşak geçmesini sağlar */
+}
+
+/* İçi yeşil dolgulu ana buton */
+.yesil-buton {
+  background-color: var(--yesil);
+  color: white;
+}
+
+/* Yeşil butonun üzerine fare gelince rengini koyulaştırır ve hafif yukarı kaldırır */
+.yesil-buton:hover {
+  background-color: var(--yesil-koyu);
+  transform: translateY(-2px);
+}
+
+/* İçi şeffaf, sadece etrafında ince yeşil çizgisi olan ikincil buton */
+.cerceveli-buton {
+  border: 1.5px solid rgba(71, 122, 86, 0.3);
+  color: var(--yesil-koyu);
+}
+
+/* Çerçeveli butonun üzerine gelince içini beyaz yapar */
+.cerceveli-buton:hover {
+  background-color: white;
+}
+
+/* ==================== ÜST MENÜ (NAVBAR) ==================== */
+/* Sayfa aşağı kaydırılsa bile üstte yapışık kalan menü çubuğu */
+.ust-menu {
+  position: sticky;
+  top: 0;
+  z-index: 100; /* Diğer öğelerin altında kalmaması için en üst katmana alır */
+  background-color: rgba(255, 249, 240, 0.95);
+  border-bottom: 1px solid rgba(71, 122, 86, 0.1);
+}
+
+/* Menü içindeki logo, linkler ve butonu yatayda yan yana hizalar */
+.menu-ic {
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Sol üstteki "patibesin" logosunun yazı ve ikon hizası */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: 'Manrope', sans-serif;
+  font-size: 23px;
+  font-weight: 800;
+  color: var(--yesil-koyu);
+}
+
+/* Logodaki "besin" kelimesini turuncu yapan sınıf */
+.turuncu-yazi {
+  color: var(--turuncu);
+}
+
+/* Logonun solundaki yeşil pati kutusu */
+.logo-ikon {
+  width: 38px;
+  height: 38px;
+  background-color: var(--yesil);
+  color: white;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+}
+
+/* Menüdeki sayfa linklerini yan yana dizer */
+.linkler {
+  display: flex;
+  gap: 8px;
+}
+
+/* Menüdeki tek tek her bir linkin görünümü */
+.linkler a {
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #526058;
+}
+
+/* Linkin üzerine gelindiğinde veya o sayfadayken arka planını hafif yeşil yapar */
+.linkler a:hover,
+.linkler a.aktif {
+  background-color: rgba(71, 122, 86, 0.1);
+  color: var(--yesil-koyu);
+}
+
+/* ==================== GİRİŞ BÖLÜMÜ (HERO) ==================== */
+/* Giriş alanını sol (yazı) ve sağ (fotoğraf) olarak 2 eşit sütuna böler */
+.giris-alani {
+  padding-top: 60px;
+  padding-bottom: 50px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 50px;
+}
+
+/* Başlığın üstündeki "ONLARIN İYİLİĞİ İÇİN" yazan yeşil hap şeklindeki rozet */
+.rozet {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background-color: var(--yesil-acik);
+  color: var(--yesil-koyu);
+  padding: 6px 14px 6px 8px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* Rozetin içindeki küçük yuvarlak kalp ikonu */
+.rozet-ikon {
+  width: 22px;
+  height: 22px;
+  background-color: var(--yesil);
+  color: white;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Giriş bölümündeki en büyük ana başlık */
+.giris-metin h1 {
+  font-size: 58px;
+  line-height: 1.1;
+  letter-spacing: -2px;
+  margin: 22px 0;
+}
+
+/* Başlık içindeki "sağlıklı yaşam" kısmını yeşile boyar ve altına turuncu çizgi çeker */
+.giris-metin h1 em {
+  font-style: normal;
+  color: var(--yesil);
+  border-bottom: 4px solid var(--turuncu);
+}
+
+/* Ana başlığın altındaki gri açıklama paragrafı */
+.giris-metin p {
+  color: var(--yazi-gri);
+  font-size: 17px;
+  max-width: 500px;
+}
+
+/* "Keşfet" ve "Dostunu Tanıt" butonlarını yan yana dizer */
+.giris-butonlar {
+  display: flex;
+  gap: 12px;
+  margin: 30px 0;
+}
+
+/* Butonların altındaki "12.000+ mutlu pati" satırını hizalar */
+.topluluk-bilgi {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* K, P, M harfli küçük yuvarlakları yan yana getirir */
+.yuvarlak-harfler {
+  display: flex;
+}
+
+/* Her bir harf yuvarlağının boyutu ve iç içe geçme ayarı */
+.yuvarlak-harfler span {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 3px solid var(--krem);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 800;
+  margin-left: -8px; /* Yuvarlakların hafifçe üst üste binmesi için eksi boşluk verdik */
+}
+
+/* İlk yuvarlağın sola kaymaması için boşluğunu sıfırladık */
+.yuvarlak-harfler span:first-child { margin-left: 0; }
+
+/* Üç yuvarlağın ayrı ayrı pastel arka plan renkleri */
+.harf-1 { background: #e4b58f; }
+.harf-2 { background: #ceddc8; }
+.harf-3 { background: #f2ca82; }
+
+/* Topluluk yazılarının alt alta durması ve punto ayarları */
+.topluluk-bilgi strong,
+.topluluk-bilgi small {
+  display: block;
+}
+.topluluk-bilgi strong { font-size: 13px; }
+.topluluk-bilgi small { font-size: 11px; color: var(--yazi-gri); }
+
+/* Sağ taraftaki fotoğraf alanı (üzerindeki yüzen kartlar buna göre konumlanır) */
+.giris-gorsel {
+  position: relative;
+}
+
+/* Kedi-köpek fotoğrafına oval/organik damla şekli ve gölge veren çerçeve */
+.gorsel-cerceve {
+  border-radius: 52% 48% 42% 58% / 54% 45% 55% 46%;
+  overflow: hidden;
+  box-shadow: 0 25px 50px rgba(53, 72, 58, 0.15);
+}
+
+/* Fotoğrafın çerçevenin içine boşluk kalmadan tam oturmasını sağlar */
+.gorsel-cerceve img {
+  width: 100%;
+  display: block;
+}
+
+/* Fotoğrafın üstünde havada duran beyaz küçük bilgi kartları */
+.yuzen-kart {
+  position: absolute;
+  background-color: white;
+  padding: 12px 16px;
+  border-radius: 15px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.1);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Sağ üstteki "Güvenilir içerik" kartının konumu */
+.sag-ust { top: 60px; right: -10px; }
+
+/* Sol alttaki "Sağlıklı yaşam" kartının konumu */
+.sol-alt { bottom: 60px; left: -10px; }
+
+/* Yüzen kartların içindeki küçük renkli ikon kutusu */
+.kart-ikon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Yüzen kartların içindeki kalın başlık ve küçük alt yazı */
+.yuzen-kart strong { display: block; font-size: 13px; }
+.yuzen-kart small { display: block; font-size: 11px; color: var(--yazi-gri); }
+
+/* ==================== İSTATİSTİK ŞERİDİ ==================== */
+/* 250+, 45, 12K+, %98 verilerini taşıyan koyu yeşil yatay kutu */
+.istatistik-seridi {
+  background-color: var(--yesil);
+  color: white;
+  border-radius: 20px;
+  padding: 26px 40px;
+  display: flex;
+  justify-content: space-around; /* 4 bilgiyi eşit aralıklarla yayar */
+  align-items: center;
+  text-align: center;
+}
+
+/* İstatistikteki büyük rakamlar */
+.istatistik-kutu strong {
+  display: block;
+  font-family: 'Manrope', sans-serif;
+  font-size: 28px;
+}
+
+/* İstatistikteki rakamların altındaki küçük açıklamalar */
+.istatistik-kutu span {
+  font-size: 13px;
+  opacity: 0.8;
+}
+
+/* İstatistik kutularının arasındaki ince dikey ayırıcı çizgiler */
+.cizgi {
+  width: 1px;
+  height: 35px;
+  background-color: rgba(255, 255, 255, 0.25);
+}
+
+/* ==================== ORTAK BÖLÜM VE KART YAPILARI ==================== */
+/* Bölümlerin üstten ve alttan nefes alması için boşluk sınıfı */
+.bolum-bosluk {
+  padding-top: 90px;
+  padding-bottom: 90px;
+}
+
+/* Ortalanmış bölüm başlıklarının genişlik ve hizalama ayarı */
+.bolum-baslik.orta {
+  text-align: center;
+  max-width: 580px;
+  margin: 0 auto 45px;
+}
+
+/* Bölüm başlıklarının üzerindeki küçük turuncu kategori yazısı */
+.ust-etiket {
+  color: var(--turuncu);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+/* Bölümlerin ana başlığı (h2) */
+.bolum-baslik h2 {
+  font-size: 38px;
+  margin: 8px 0 12px;
+  letter-spacing: -1px;
+}
+
+/* Bölüm başlığının altındaki açıklama metni */
+.bolum-baslik p {
+  color: var(--yazi-gri);
+  font-size: 15px;
+}
+
+/* 3 kartı yan yana dizen ızgara (grid) yapısı */
+.uclu-izgara {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+/* Rehber ve yorum bölümlerindeki beyaz köşeli kartlar */
+.beyaz-kart {
+  background-color: var(--beyaz);
+  border: 1px solid rgba(71, 122, 86, 0.15);
+  border-radius: 22px;
+  padding: 30px;
+  transition: 0.25s;
+}
+
+/* Kartların üzerine fare gelince hafif yukarı kalkması ve gölge alması */
+.beyaz-kart:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 35px rgba(56, 83, 62, 0.08);
+}
+
+/* Kartların sol üstündeki kare ikon kutusu */
+.ikon-kutusu {
+  width: 50px;
+  height: 50px;
+  border-radius: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+}
+
+/* İkon kutuları ve etiketler için hazır pastel renk sınıfları */
+.turuncu-kutu { background-color: var(--turuncu-acik); color: #ba6b2e; }
+.yesil-kutu { background-color: var(--yesil-acik); color: var(--yesil); }
+.sari-kutu { background-color: #f8edc7; color: #9c7726; }
+
+/* Kartların içindeki başlık */
+.beyaz-kart h3 {
+  font-size: 19px;
+  margin: 20px 0 10px;
+}
+
+/* Kartların içindeki açıklama yazısı */
+.beyaz-kart p {
+  color: var(--yazi-gri);
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+/* "Rehberi incele →", "Oku →" gibi yeşil ok işaretli linkler */
+.yesil-link {
+  color: var(--yesil);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* ==================== MAKALE BÖLÜMÜ ==================== */
+/* Makale bölümünü diğer yerlerden ayırmak için hafif koyu krem arka plan */
+.krem-arka-plan {
+  background-color: var(--krem-koyu);
+}
+
+/* "Popüler sağlık makaleleri" başlığı ile sağdaki "Tümünü gör" linkini hizalar */
+.baslik-satiri {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 40px;
+}
+
+/* 2 makale kartını yan yana dizen ızgara */
+.ikili-izgara {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+/* Sol tarafı fotoğraf (%42), sağ tarafı yazı (%58) olan makale kartı */
+.makale-karti {
+  background-color: var(--beyaz);
+  border-radius: 22px;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 42% 58%;
+  border: 1px solid rgba(71, 122, 86, 0.1);
+}
+
+/* Makale kartının solundaki fotoğrafın kutuya tam oturmasını sağlar */
+.makale-resim img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Makale kartının sağındaki yazı alanının iç boşluğu */
+.makale-icerik {
+  padding: 25px;
+}
+
+/* "KEDİ SAĞLIĞI" ve "KÖPEK BESLENMESİ" yazan küçük etiketler */
+.kategori-etiket {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 7px;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+/* Makale kartının başlığı */
+.makale-icerik h3 {
+  font-size: 18px;
+  margin: 14px 0 10px;
+  line-height: 1.35;
+}
+
+/* Makale kartının kısa özet metni */
+.makale-icerik p {
+  font-size: 13px;
+  color: var(--yazi-gri);
+}
+
+/* Makale kartının en altındaki okuma süresi ve "Oku" linki satırı */
+.makale-alt {
+  margin-top: 20px;
+  padding-top: 15px;
+  border-top: 1px solid #eee8df;
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--yazi-gri);
+}
+
+/* ==================== KULLANICI YORUMLARI ==================== */
+/* Yorum kartlarının üstündeki 5 turuncu yıldız */
+.yildizlar {
+  color: var(--turuncu);
+  letter-spacing: 3px;
+  margin-bottom: 15px;
+}
+
+/* Yorum yapan kişinin harf ikonu ile ismini yan yana hizalar */
+.yorum-yazar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Yorum yapan kişinin baş harfinin bulunduğu yuvarlak */
+.yazar-harf {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+}
+
+/* Yazarın adı ve evcil hayvan bilgisinin alt alta durması */
+.yorum-yazar strong,
+.yorum-yazar small {
+  display: block;
+}
+.yorum-yazar strong { font-size: 13px; }
+.yorum-yazar small { font-size: 11px; color: var(--yazi-gri); }
+
+/* ==================== YEŞİL ÇAĞRI KUTUSU ==================== */
+/* Sayfa sonuna yakın duran büyük yeşil "Dostunu Tanıt" afişi */
+.yesil-afis {
+  background-color: var(--yesil);
+  color: white;
+  border-radius: 28px;
+  padding: 55px 60px;
+  margin-bottom: 90px;
+  position: relative; /* Sağdaki silik pati simgesini buna göre konumlandıracağız */
+  overflow: hidden;
+}
+
+/* Yeşil zemin üzerinde daha iyi okunan açık turuncu üst başlık */
+.acik-turuncu {
+  color: #f7c79f;
+}
+
+/* Yeşil afişin büyük başlığı */
+.yesil-afis h2 {
+  font-size: 36px;
+  line-height: 1.2;
+  margin: 12px 0;
+}
+
+/* Yeşil afişin açıklama yazısı */
+.yesil-afis p {
+  opacity: 0.8;
+  font-size: 15px;
+  margin-bottom: 25px;
+}
+
+/* Yeşil zemin üzerindeki krem renkli buton */
+.krem-buton {
+  background-color: var(--krem);
+  color: var(--yesil-koyu);
+}
+
+/* Krem butonun üzerine gelince rengini tam beyaz yapar */
+.krem-buton:hover {
+  background-color: white;
+}
+
+/* Yeşil afişin sağ tarafında dekoratif olarak duran büyük silik pati */
+.afis-pati {
+  position: absolute;
+  right: 80px;
+  top: 50%;
+  transform: translateY(-50%) rotate(-15deg);
+  font-size: 130px;
+  opacity: 0.12;
+}
+
+/* ==================== EN ALT BÖLÜM (FOOTER) ==================== */
+/* Sayfanın en altındaki koyu orman yeşili alan */
+.alt-bolum {
+  background-color: #243f2d;
+  color: #edf4ef;
+  padding: 65px 0 25px;
+}
+
+/* Alt bilgi alanını 4 sütuna bölen ızgara yapısı */
+.footer-izgara {
+  display: grid;
+  grid-template-columns: 1.5fr 0.7fr 0.7fr 1.1fr;
+  gap: 40px;
+  padding-bottom: 45px;
+}
+
+/* Koyu arka planda logonun beyaz görünmesi için */
+.beyaz-logo {
+  color: white;
+}
+
+/* Footer içindeki soluk beyaz açıklama metinleri */
+.footer-aciklama {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.6);
+  margin: 16px 0;
+}
+
+/* Sosyal medya kutucuklarını yan yana dizer */
+.sosyal-ikonlar {
+  display: flex;
+  gap: 8px;
+}
+
+/* Instagram, Facebook, YouTube kutularının çerçeveli tasarımı */
+.sosyal-ikonlar a {
+  width: 34px;
+  height: 34px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+}
+
+/* Footer sütunlarının başlıkları (Keşfet, Patibesin, Pati postası) */
+.footer-kolon h4 {
+  font-size: 14px;
+  margin-bottom: 16px;
+}
+
+/* Footer sütunlarındaki alt alta dizilen linkler */
+.footer-kolon a {
+  display: block;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.6);
+  margin-bottom: 10px;
+}
+
+/* Footer linklerinin üzerine gelince rengini tam beyaz yapar */
+.footer-kolon a:hover {
+  color: white;
+}
+
+/* E-posta kutusu ile turuncu gönder butonunu bitişik hizalar */
+.bulten-form {
+  display: flex;
+}
+
+/* E-posta yazma kutusu */
+.bulten-form input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.08);
+  color: white;
+  border-radius: 10px 0 0 10px;
+  outline: none;
+}
+
+/* E-posta kutusunun yanındaki turuncu ok butonu */
+.bulten-form button {
+  padding: 0 18px;
+  border: none;
+  background-color: var(--turuncu);
+  color: var(--yesil-koyu);
+  font-weight: 800;
+  border-radius: 0 10px 10px 0;
+  cursor: pointer;
+}
+
+/* En alttaki ince çizgi ve telif hakkı satırı */
+.telif-satiri {
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  padding-top: 20px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+/* Gizlilik ve Kullanım Koşulları linklerini yan yana ayırır */
+.telif-satiri div {
+  display: flex;
+  gap: 18px;
+}
+
+/* ==================== ALT SAYFALAR İÇİN ORTAK STİLLER ==================== */
+/* Beslenme, Sağlık, Bakım gibi alt sayfaların üstündeki hafif koyu krem giriş alanı */
+.alt-sayfa-giris {
+  background-color: var(--krem-koyu);
+  padding: 65px 0;
+}
+
+/* Alt sayfa giriş alanındaki yazıları ve sağdaki büyük ikonu yan yana dizer */
+.alt-giris-ic {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+}
+
+/* Alt sayfa girişindeki büyük başlık */
+.alt-giris-ic h1 {
+  font-size: 46px;
+  line-height: 1.15;
+  letter-spacing: -1.5px;
+  margin: 12px 0 16px;
+}
+
+/* Alt sayfa girişindeki açıklama yazısı */
+.alt-giris-ic p {
+  color: var(--yazi-gri);
+  font-size: 16px;
+  max-width: 620px;
+}
+
+/* Alt sayfa girişinin sağında duran organik şekilli büyük ikon kutusu */
+.alt-giris-ikon {
+  width: 150px;
+  height: 150px;
+  background-color: var(--yesil-acik);
+  color: var(--yesil);
+  border-radius: 50% 50% 44% 56%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 64px;
+  flex-shrink: 0; /* Ekran daralınca kutunun ezilmesini önler */
+}
+
+/* ==================== BESLENME SAYFASI ÖZEL STİLLERİ ==================== */
+/* Kedi / Köpek seçimi yapılan beyaz kapsül kutusu */
+.tur-secici {
+  width: fit-content;
+  margin: -30px auto 50px; /* Üstteki krem alana hafifçe taşması için eksi boşluk verdik */
+  background-color: white;
+  padding: 6px;
+  border-radius: 15px;
+  border: 1px solid rgba(71, 122, 86, 0.15);
+  box-shadow: 0 10px 25px rgba(47, 91, 61, 0.08);
+  display: flex;
+  gap: 6px;
+}
+
+/* Tür seçici içindeki butonların temel hali */
+.tur-secici button {
+  border: none;
+  background: transparent;
+  padding: 11px 24px;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--yazi-gri);
+  cursor: pointer;
+}
+
+/* Seçili olan sekmenin yeşil arka planlı hali */
+.tur-secici button.aktif {
+  background-color: var(--yesil);
+  color: white;
+}
+
+/* Beslenme kartlarının içindeki tik işaretli madde listesi */
+.madde-listesi {
+  list-style: none; /* Klasik siyah noktaları kaldırır */
+  margin-bottom: 22px;
+}
+
+/* Her bir liste maddesinin hizası */
+.madde-listesi li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: #526058;
+  margin-bottom: 10px;
+}
+
+/* Liste maddelerinin solundaki küçük yeşil tik yuvarlağı */
+.tik-ikon {
+  width: 20px;
+  height: 20px;
+  background-color: var(--yesil);
+  color: white;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  flex-shrink: 0;
+}
+
+/* Sayfa altındaki açık yeşil bilgi notu kutusu */
+.bilgi-seridi {
+  background-color: var(--yesil-acik);
+  border-radius: 20px;
+  padding: 28px 34px;
+  margin-bottom: 90px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+/* Bilgi notu içindeki kalın başlık */
+.bilgi-seridi strong {
+  display: block;
+  font-size: 16px;
+  margin-bottom: 4px;
+}
+
+/* Bilgi notu içindeki açıklama yazısı */
+.bilgi-seridi p {
+  font-size: 14px;
+  color: #46584d;
+}
+
+/* ==================== SAĞLIK SAYFASI ÖZEL STİLLERİ ==================== */
+/* 4 sağlık kartını yan yana dizen ızgara yapısı */
+.dortlu-izgara {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+/* Sağlık kartlarının sağ üst köşesindeki silik büyük numaralar (01, 02...) */
+.saglik-karti {
+  position: relative;
+}
+
+.kart-numara {
+  position: absolute;
+  right: 20px;
+  top: 15px;
+  font-family: 'Manrope', sans-serif;
+  font-size: 34px;
+  font-weight: 800;
+  color: rgba(71, 122, 86, 0.1);
+}
+
+/* Sağlık kartının altındaki çizgi ve "24 konu →" satırı */
+.kart-alt-satir {
+  padding-top: 15px;
+  border-top: 1px solid #eee9e1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  color: var(--yazi-gri);
+}
+
+/* Sağlık kartının sağ altındaki yuvarlak yeşil ok butonu */
+.yuvarlak-ok {
+  width: 32px;
+  height: 32px;
+  background-color: var(--yesil);
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Koyu yeşil acil durum belirtileri kutusu */
+.acil-kutu {
+  background-color: var(--yesil-koyu);
+  color: white;
+  border-radius: 24px;
+  padding: 45px;
+  margin-bottom: 90px;
+}
+
+/* Acil kutunun üst kısmını sol (başlık) ve sağ (belirtiler) olarak böler */
+.acil-ust {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 30px;
+  align-items: center;
+}
+
+.acil-ust h2 {
+  font-size: 30px;
+  margin-top: 8px;
+}
+
+/* 4 acil belirtiyi 2x2 tablo gibi dizer */
+.belirti-listesi {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  font-size: 13px;
+}
+
+/* Acil kutunun en altındaki uyarı notu */
+.acil-uyari {
+  margin-top: 25px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  font-size: 12px;
+  opacity: 0.7;
+}
+
+/* ==================== BAKIM SAYFASI ÖZEL STİLLERİ ==================== */
+/* Solunda renkli büyük ikon kutusu, sağında açıklama olan yatay bakım kartı */
+.bakim-karti {
+  background-color: var(--beyaz);
+  border: 1px solid rgba(71, 122, 86, 0.15);
+  border-radius: 22px;
+  padding: 20px;
+  display: grid;
+  grid-template-columns: 130px 1fr;
+  gap: 24px;
+  align-items: center;
+}
+
+/* Bakım kartının solundaki büyük renkli ikon alanı */
+.bakim-gorsel {
+  height: 145px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 42px;
+}
+
+/* Açık mavi renk kutusu (Su/Günlük rutin kartı için) */
+.mavi-kutu {
+  background-color: #dcebf0;
+  color: #567c8d;
+}
+
+/* Bakım kartının içindeki başlık ve paragraf */
+.bakim-karti h3 {
+  font-size: 19px;
+  margin: 6px 0 8px;
+}
+
+.bakim-karti p {
+  font-size: 14px;
+  color: var(--yazi-gri);
+  margin-bottom: 14px;
+}
+
+/* Haftalık 5 dakikalık kontrol kutusu */
+.kontrol-kutusu {
+  background-color: var(--krem-koyu);
+  border-radius: 24px;
+  padding: 45px;
+  margin-bottom: 90px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 45px;
+  align-items: center;
+}
+
+.kontrol-kutusu h2 {
+  font-size: 32px;
+  margin: 10px 0 12px;
+}
+
+.kontrol-kutusu p {
+  font-size: 14px;
+  color: var(--yazi-gri);
+}
+
+/* Numaralı 4 adımı 2x2 kutucuklar halinde dizer */
+.adim-listesi {
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+/* Her bir kontrol adımının beyaz kutusu */
+.adim-listesi li {
+  background-color: rgba(255, 255, 255, 0.75);
+  padding: 14px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* Adım numarasının bulunduğu küçük yeşil yuvarlak (1, 2, 3, 4) */
+.adim-no {
+  width: 26px;
+  height: 26px;
+  background-color: var(--yesil);
+  color: white;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+
+
+/* ==================== DOSTUNU TANIT VE İLETİŞİM FORM STİLLERİ ==================== */
+/* Dostunu Tanıt sayfasını sol (form) ve sağ (demo panel) olarak 2'ye böler */
+.profil-izgara {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 28px;
+  align-items: start;
+}
+
+/* İletişim sayfasını sol (hakkımızda) ve sağ (form) olarak 2'ye böler */
+.iletisim-izgara {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 60px;
+  align-items: center;
+}
+
+/* Beyaz arka planlı, gölgeli form kartı */
+.form-kutusu {
+  background-color: white;
+  border: 1px solid rgba(71, 122, 86, 0.15);
+  border-radius: 24px;
+  padding: 35px;
+  box-shadow: 0 20px 50px rgba(48, 76, 55, 0.06);
+}
+
+/* Formun sol üstündeki pati ikonu ve başlığı yan yana hizalar */
+.form-baslik {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.form-baslik h2 { font-size: 24px; }
+.form-baslik p, .form-alt-yazi { font-size: 13px; color: var(--yazi-gri); margin-top: 4px; }
+.form-alt-yazi { margin-bottom: 22px; }
+
+/* Dostunu Tanıt formundaki kutuları 2 sütun halinde dizer */
+.form-alanlari {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  margin-bottom: 25px;
+}
+
+/* Form etiketlerinin ve yazı kutularının düzeni */
+.form-etiket span {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 7px;
+}
+
+/* İletişim formundaki alt alta duran etiketlerin boşluğu */
+.tek-satir {
+  display: block;
+  margin-bottom: 16px;
+}
+
+/* Metin kutusu (input), açılır liste (select) ve mesaj alanının (textarea) ortak görünümü */
+.form-etiket input,
+.form-etiket select,
+.form-etiket textarea {
+  width: 100%;
+  padding: 13px 14px;
+  background-color: #fbf8f3;
+  border: 1px solid #e7dfd4;
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: 13px;
+  color: var(--yazi-koyu);
+}
+
+/* Kutulara tıklanıp yazı yazılırken kenarlığını yeşil yapar */
+.form-etiket input:focus,
+.form-etiket select:focus,
+.form-etiket textarea:focus {
+  outline: none;
+  border-color: var(--yesil);
+  background-color: white;
+}
+
+/* Butonun bulunduğu kutuyu enine tam kaplamasını sağlar */
+.tam-genislik {
+  width: 100%;
+  justify-content: center;
+  border: none;
+  cursor: pointer;
+}
+
+/* ==================== SAĞ TARAFTAKİ KOYU YEŞİL DEMO PANEL ==================== */
+.demo-panel {
+  background-color: var(--yesil-koyu);
+  color: white;
+  border-radius: 24px;
+  padding: 32px;
+}
+
+/* Demo panelin en üstündeki avatar, isim ve "Sağlıklı" etiketi */
+.panel-ust {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 14px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+/* Krem renkli pati avatar kutusu */
+.panel-avatar {
+  width: 50px;
+  height: 50px;
+  background-color: var(--krem);
+  color: var(--yesil);
+  border-radius: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+}
+
+.demo-etiket { color: #f4bb8e; font-size: 9px; font-weight: 800; letter-spacing: 1px; }
+.panel-ust h3 { font-size: 19px; margin: 2px 0; }
+.panel-ust p { font-size: 11px; opacity: 0.7; }
+
+/* Sağ üstteki yarı saydam "Sağlıklı" rozeti */
+.durum-rozet {
+  background-color: rgba(135, 205, 154, 0.18);
+  color: #d6efdd;
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* Kilo ve aşı bilgisini yan yana koyan iki şeffaf kutu */
+.panel-istatistik {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 20px 0;
+}
+
+.panel-istatistik div {
+  background-color: rgba(255, 255, 255, 0.08);
+  padding: 14px;
+  border-radius: 13px;
+}
+
+.panel-istatistik strong { display: block; font-size: 14px; margin-bottom: 3px; }
+.panel-istatistik span { font-size: 11px; opacity: 0.6; }
+
+.demo-panel h4 {
+  font-size: 13px;
+  margin: 18px 0 10px;
+}
+
+/* Hatırlatma satırları (Karma aşı, Mama siparişi) */
+.hatirlatma-satir {
+  background-color: rgba(255, 255, 255, 0.07);
+  padding: 10px 12px;
+  border-radius: 12px;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.hatirlatma-ikon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hatirlatma-satir strong { display: block; font-size: 12px; }
+.hatirlatma-satir small { display: block; font-size: 10px; opacity: 0.6; }
+
+/* Sağdaki yuvarlak tik işareti */
+.onay-daire {
+  width: 24px;
+  height: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+}
+
+/* Günlük beslenme ilerleme çubuğu */
+.ilerleme-baslik {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.ilerleme-baslik span { font-size: 11px; opacity: 0.7; }
+
+.ilerleme-cubuk {
+  height: 7px;
+  background-color: rgba(255, 255, 255, 0.15);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+/* Çubuğun içindeki %66 genişliğindeki turuncu doluluk */
+.ilerleme-doluluk {
+  width: 66%;
+  height: 100%;
+  background-color: var(--turuncu);
+  border-radius: 6px;
+}
+
+.demo-not {
+  display: block;
+  text-align: center;
+  font-size: 10px;
+  opacity: 0.5;
+  margin-top: 18px;
+}
+
+/* ==================== İLETİŞİM SOL TARAF STİLLERİ ==================== */
+.hakkimizda-alan h2 {
+  font-size: 36px;
+  line-height: 1.2;
+  margin: 12px 0 18px;
+}
+
+.hakkimizda-alan > p {
+  color: var(--yazi-gri);
+  font-size: 15px;
+  margin-bottom: 28px;
+}
+
+.iletisim-satir {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 0;
+}
+
+.iletisim-satir small {
+  display: block;
+  font-size: 10px;
+  font-weight: 800;
+  color: var(--yazi-gri);
+  letter-spacing: 0.8px;
+}
+
+.iletisim-satir strong {
+  font-size: 14px;
+}
+
+
+/* ==================== MOBİL UYUMLULUK (RESPONSIVE) ==================== */
+/* Ekran genişliği 850 pikselden küçükse (tablet ve telefonlarda) devreye girer */
+@media (max-width: 850px) {
+  /* Küçük ekranda üst menü linkleri kalabalık yapmasın diye gizlenir */
+  .linkler {
+    display: none;
+  }
+
+  /* Bütün sayfalarda yan yana duran 2'li, 3'lü ve 4'lü sütunları mobilde tek sütun (alt alta) yapar */
+  .giris-alani,
+  .uclu-izgara,
+  .ikili-izgara,
+  .dortlu-izgara,
+  .makale-karti,
+  .bakim-karti,
+  .acil-ust,
+  .kontrol-kutusu,
+  .profil-izgara,
+  .iletisim-izgara,
+  .form-alanlari,
+  .footer-izgara {
+    grid-template-columns: 1fr;
+  }
+
+  /* Ana giriş başlığı telefon ekranına sığsın diye puntoyu küçültür */
+  .giris-metin h1 {
+    font-size: 40px;
+  }
+
+  /* İstatistik kutuları dar ekranda sığmazsa alt satıra geçebilir */
+  .istatistik-seridi {
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+
+  /* Mobilde istatistikler alt alta geleceği için aradaki dikey çizgiler gizlenir */
+  .cizgi {
+    display: none;
+  }
+}
+
+/* ==================== ÖDEV İÇİN EKLENEN CSS: ETKİLEŞİMLİ ÖZELLİKLER ==================== */
+/* Bu bölüm JavaScript ile eklenen tema düğmesi, form hata mesajları ve karakter sayacının görünümünü belirler. */
+/* Tema değiştirme düğmesinin kenarlık, renk, boşluk ve tıklanabilir imlecini ayarlar. */
+.tema-dugmesi {
+  border: 1px solid rgba(71, 122, 86, .28);
+  background: var(--beyaz);
+  color: var(--yazi-koyu);
+  border-radius: 12px;
+  padding: 10px 13px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: .2s;
+}
+/* Fare düğmenin üzerine gelince hafif yukarı hareket efekti verir. */
+.tema-dugmesi:hover { transform: translateY(-2px); }
+/* Her form alanının altındaki doğrulama hata mesajının yazı biçimini ayarlar. */
+.alan-hatasi { display:block; min-height: 0; color:#c0392b; font-size:12px; font-weight:600; margin-top:5px; }
+/* Hata yokken boş hata alanını gizleyerek gereksiz boşluk oluşmasını önler. */
+.alan-hatasi:empty { display:none; }
+/* JavaScript alanı hatalı bulduğunda kırmızı kenarlık ve hafif gölge gösterir. */
+.form-kutusu input.hatali, .form-kutusu textarea.hatali { border-color:#c0392b; box-shadow:0 0 0 2px rgba(192,57,43,.10); }
+/* Mesajın altındaki anlık karakter sayacını sağa hizalar. */
+.karakter-sayaci { display:block; text-align:right; color:var(--yazi-gri); font-size:12px; margin-top:5px; }
+/* Formun genel hata uyarısının rengini ve yazı kalınlığını belirler. */
+.form-genel-hata { color:#c0392b; font-size:13px; font-weight:600; margin:0 0 10px; }
+/* Genel uyarı metni boşsa yer kaplamamasını sağlar. */
+.form-genel-hata:empty { display:none; }
+
+/* Karanlık tema: body üzerinde bu sınıf bulunduğunda renk değişkenleri koyu tonlara çevrilir. */
+body.karanlik-tema {
+  --krem:#18231d;
+  --krem-koyu:#243229;
+  --yesil:#6f9e7b;
+  --yesil-koyu:#507b5c;
+  --yesil-acik:#2c4032;
+  --turuncu:#f4a261;
+  --turuncu-acik:#49372a;
+  --yazi-koyu:#edf3ed;
+  --yazi-gri:#bdc9bf;
+  --beyaz:#25342a;
+  background-color:var(--krem);
+  color:var(--yazi-koyu);
+}
+/* Karanlık modda üst menünün de koyu arka plan ve uygun kenarlık kullanmasını sağlar. */
+body.karanlik-tema .ust-menu { background:rgba(24,35,29,.96); border-color:rgba(255,255,255,.1); }
+/* Kartların arka planını ve yazı rengini karanlık temaya uyarlar. */
+body.karanlik-tema .beyaz-kart,
+body.karanlik-tema .form-kutusu,
+body.karanlik-tema .makale-karti,
+body.karanlik-tema .bakim-karti,
+body.karanlik-tema .kontrol-kutusu,
+body.karanlik-tema .profil-karti { background:var(--beyaz); color:var(--yazi-koyu); }
+/* Form alanlarının koyu temada okunabilir olmasını sağlar. */
+body.karanlik-tema input, body.karanlik-tema textarea, body.karanlik-tema select {
+  background:#1c2a21; color:#edf3ed; border-color:#526457;
+}
+/* Form alanlarındaki ipucu yazılarının koyu zeminde görünür kalmasını sağlar. */
+body.karanlik-tema input::placeholder, body.karanlik-tema textarea::placeholder { color:#aab8ad; }
+/* Alt sayfa giriş bölümünün arka planını koyu temaya uyarlar. */
+body.karanlik-tema .alt-sayfa-giris { background:var(--krem-koyu); }
+/* Çerçeveli buton metninin koyu temada okunmasını sağlar. */
+body.karanlik-tema .cerceveli-buton { color:var(--yazi-koyu); }
+@media (max-width:850px) { /* Tema değiştirme düğmesinin kenarlık, renk, boşluk ve tıklanabilir imlecini ayarlar. */
+.tema-dugmesi { padding:8px 10px; font-size:12px; } }
+address { font-style: normal; }
+
+/* Mobilde bağlantılar görünür ve dokunulabilir kalır. */
+@media (max-width: 850px) {
+  .menu-ic { height: auto; min-height: 80px; flex-wrap: wrap; gap: 4px; padding-top: 10px; padding-bottom: 10px; }
+  .menu-ic > .buton { display: none; }
+  .linkler { display: flex; order: 1; flex: 1 0 100%; flex-wrap: wrap; justify-content: center; gap: 2px; }
+  .linkler a { padding: 8px; font-size: 13px; white-space: nowrap; }
+}
+
+@media (max-width: 600px) {
+  .alt-giris-ikon { display: none; }
+  .giris-alani .buton { padding: 10px 12px; font-size: 13px; white-space: nowrap; }
+}

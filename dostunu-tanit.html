@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <!-- Türkçe karakter desteği -->
+  <meta charset="UTF-8">
+  <!-- Mobil cihazlara uyumlu ekran ölçekleme ayarı -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Tarayıcı sekme başlığı -->
+  <title>Dostunu Tanıt - Patibesin</title>
+  
+  <!-- Google Fonts üzerinden DM Sans ve Manrope yazı tiplerini çekiyoruz -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Ortak tasarım dosyamızı bağlıyoruz -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ==================== ÜST MENÜ (NAVBAR) ==================== -->
+  <header class="ust-menu">
+    <div class="kapsayici menu-ic">
+      <!-- Ana sayfaya dönen logo -->
+      <a href="index.html" class="logo">
+        <span class="logo-ikon">🐾</span>
+        <span>pati<span class="turuncu-yazi">besin</span></span>
+      </a>
+
+      <!-- Menü linkleri ("aktif" sınıfı Dostunu Tanıt sayfasında olduğumuz için burada) -->
+      <nav class="linkler">
+        <a href="index.html">Ana Sayfa</a>
+        <a href="beslenme.html">Beslenme</a>
+        <a href="saglik.html">Sağlık</a>
+        <a href="bakim.html">Bakım</a>
+        <a href="dostunu-tanit.html" class="aktif">Dostunu Tanıt</a>
+        <a href="iletisim.html">İletişim</a>
+      </nav>
+
+      <!-- Sağ üst aksiyon butonu -->
+      <a href="dostunu-tanit.html" class="buton yesil-buton">Profil Oluştur →</a>
+    </div>
+  </header>
+
+  <!-- ==================== ALT SAYFA GİRİŞ ALANI ==================== -->
+  <section class="alt-sayfa-giris">
+    <div class="kapsayici alt-giris-ic">
+      <div>
+        <span class="ust-etiket">DOSTUNU TANIT</span>
+        <h1>Onu daha yakından tanıyalım</h1>
+        <p>Dostunuz için ücretsiz bir profil oluşturun; aşı ve beslenme düzenini tek ekrandan takip edin.</p>
+      </div>
+      <!-- Sağdaki büyük pati ikonu -->
+      <div class="alt-giris-ikon">🐾</div>
+    </div>
+  </section>
+
+  <!-- ==================== PROFİL FORMU VE ÖRNEK TAKİP PANELİ ==================== -->
+  <section class="kapsayici bolum-bosluk">
+    <!-- Sol tarafta form, sağ tarafta koyu yeşil örnek paneli yan yana dizen ızgara -->
+    <div class="profil-izgara">
+      
+      <!-- SOL TARAF: Evcil Hayvan Bilgi Formu -->
+      <form class="form-kutusu" onsubmit="event.preventDefault(); alert('Dostunun profili başarıyla kaydedildi!');">
+        <!-- Formun üst başlık satırı -->
+        <div class="form-baslik">
+          <div class="ikon-kutusu turuncu-kutu">🐾</div>
+          <div>
+            <h2>Dostunun profili</h2>
+            <p>Temel bilgileri birkaç adımda tamamla.</p>
+          </div>
+        </div>
+
+        <!-- 2 sütunlu form giriş alanları -->
+        <div class="form-alanlari">
+          <!-- İsim giriş kutusu -->
+          <label class="form-etiket">
+            <span>İsmi</span>
+            <input type="text" value="Moka" required>
+          </label>
+
+          <!-- Hayvan türü açılır listesi -->
+          <label class="form-etiket">
+            <span>Hayvan türü</span>
+            <select>
+              <option>Köpek</option>
+              <option>Kedi</option>
+            </select>
+          </label>
+
+          <!-- Cins giriş kutusu -->
+          <label class="form-etiket">
+            <span>Cinsi</span>
+            <input type="text" value="Golden Retriever" required>
+          </label>
+
+          <!-- Yaş giriş kutusu (sadece sayı girilir) -->
+          <label class="form-etiket">
+            <span>Yaşı</span>
+            <input type="number" value="4" min="0">
+          </label>
+
+          <!-- Kilo giriş kutusu -->
+          <label class="form-etiket">
+            <span>Kilosu (kg)</span>
+            <input type="number" value="28" min="0">
+          </label>
+
+          <!-- Cinsiyet açılır listesi -->
+          <label class="form-etiket">
+            <span>Cinsiyeti</span>
+            <select>
+              <option>Dişi</option>
+              <option>Erkek</option>
+            </select>
+          </label>
+        </div>
+
+        <!-- Tam genişlikte yeşil kaydet butonu -->
+        <button type="submit" class="buton yesil-buton tam-genislik">Profili Kaydet →</button>
+      </form>
+
+      <!-- SAĞ TARAF: Koyu Yeşil Demo Takip Paneli -->
+      <aside class="demo-panel">
+        <!-- Panelin en üstündeki hayvan kimlik kartı -->
+        <div class="panel-ust">
+          <div class="panel-avatar">🐾</div>
+          <div>
+            <span class="demo-etiket">DEMO PROFİL</span>
+            <h3>Moka</h3>
+            <p>Golden Retriever · 4 yaş</p>
+          </div>
+          <span class="durum-rozet">Sağlıklı</span>
+        </div>
+
+        <!-- Yan yana 2 küçük istatistik kutusu (Kilo ve Sonraki aşı) -->
+        <div class="panel-istatistik">
+          <div>
+            <strong>⚖️ 28 kg</strong>
+            <span>Son ölçüm</span>
+          </div>
+          <div>
+            <strong>📅 12 gün</strong>
+            <span>Sonraki aşı</span>
+          </div>
+        </div>
+
+        <!-- Yaklaşan hatırlatmalar başlığı ve satırları -->
+        <h4>Yaklaşan hatırlatmalar</h4>
+        
+        <div class="hatirlatma-satir">
+          <span class="hatirlatma-ikon turuncu-kutu">🛡️</span>
+          <div>
+            <strong>Karma aşı tekrarı</strong>
+            <small>12 Haziran · 10:30</small>
+          </div>
+          <span class="onay-daire">✓</span>
+        </div>
+
+        <div class="hatirlatma-satir">
+          <span class="hatirlatma-ikon yesil-kutu">🍲</span>
+          <div>
+            <strong>Mama siparişi</strong>
+            <small>5 gün kaldı</small>
+          </div>
+          <span class="onay-daire">✓</span>
+        </div>
+
+        <!-- Günlük beslenme ilerleme çubuğu -->
+        <div class="ilerleme-baslik">
+          <h4>Günlük beslenme</h4>
+          <span>2 / 3 öğün</span>
+        </div>
+        <!-- Gri arka plan çubuğu ve içindeki %66 turuncu doluluk -->
+        <div class="ilerleme-cubuk">
+          <div class="ilerleme-doluluk"></div>
+        </div>
+
+        <small class="demo-not">Bu panel şimdilik örnek verilerle gösterilmektedir.</small>
+      </aside>
+
+    </div>
+  </section>
+
+  <!-- ==================== EN ALT BÖLÜM (FOOTER) ==================== -->
+  <footer class="alt-bolum">
+    <div class="kapsayici">
+      <div class="footer-izgara">
+        <div>
+          <a href="index.html" class="logo beyaz-logo">
+            <span class="logo-ikon">🐾</span>
+            <span>pati<span class="turuncu-yazi">besin</span></span>
+          </a>
+          <p class="footer-aciklama">Minik dostların sağlıklı, mutlu ve uzun bir yaşam sürmesi için güvenilir rehberin.</p>
+          <div class="sosyal-ikonlar"><a href="#">ig</a><a href="#">f</a><a href="#">▶</a></div>
+        </div>
+        <div class="footer-kolon">
+          <h4>Keşfet</h4>
+          <a href="beslenme.html">Beslenme</a>
+          <a href="saglik.html">Sağlık</a>
+          <a href="bakim.html">Bakım</a>
+        </div>
+        <div class="footer-kolon">
+          <h4>Patibesin</h4>
+          <a href="dostunu-tanit.html">Dostunu Tanıt</a>
+          <a href="iletisim.html">İletişim</a>
+          <a href="iletisim.html">Hakkımızda</a>
+        </div>
+        <div class="footer-kolon">
+          <h4>Pati postası</h4>
+          <p class="footer-aciklama">Yeni rehberlerden ve bakım önerilerinden haberdar ol.</p>
+          <form class="bulten-form">
+            <input type="email" placeholder="E-posta adresin" required>
+            <button type="submit">→</button>
+          </form>
+        </div>
+      </div>
+      <div class="telif-satiri">
+        <span>© 2025 Patibesin. Tüm hakları saklıdır.</span>
+        <div><a href="#">Gizlilik</a><a href="#">Kullanım Koşulları</a></div>
+        <span>Sevgiyle, patiler için hazırlandı.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>

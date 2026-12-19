@@ -1,0 +1,40 @@
+# PatiBesin
+
+PatiBesin, evcil hayvanların beslenmesi, sağlığı ve bakımı hakkında bilgiler sunan bir web tasarımı projesidir.
+
+## Özellikler
+
+Ana sayfa, beslenme, sağlık, bakım, dostunu tanıt ve iletişim sayfaları masaüstü ve mobile uyumludur.
+
+JavaScript tema geçişi, karakter sayacı ve form doğrulaması sağlar. Form POST ile islem.php üzerinden işlenir.
+
+## Yerel çalıştırma
+
+Ön yüz için index.html tarayıcıda açılabilir. Form işlemi için PHP destekli bir sunucu gerekir.
+
+PHP kuruluysa proje klasöründe `php -S localhost:8000` çalıştırıp http://localhost:8000/ adresini açın.
+
+PHP komutu bu bilgisayarda bulunamadığı için sunucu tarafı henüz test edilmedi.
+
+## Ekran görüntüleri
+
+![Masaüstü görünümü](ekran-masaustu.png)
+
+![Mobil görünüm](ekran-mobil.png)
+
+## Bağlantılar
+
+Önceden yayınlanmış sürüm: https://patibesin.page.gd/
+Bu klasördeki son değişiklikler henüz canlı sürüme aktarılmadı.
+
+Figma wireframe: https://www.figma.com/design/WQbVlEQhopTHyQTLHRhBau/PatiBesin---Wireframe?node-id=9-2&t=8BzoQcYiKegfNRLq-1
+
+GitHub deposu: eklenecek.
+
+## Kaynaklar
+
+Google Fonts: DM Sans ve Manrope — https://fonts.google.com/
+
+Tasarım için Figma, site oluşturma sürecinde Gemini kullanıldı.
+
+Görseller img klasöründedir; görsel kaynak bilgileri tamamlanmalıdır.

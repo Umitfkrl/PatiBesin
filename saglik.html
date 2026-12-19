@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<!-- Tarayıcıya bu belgenin güncel HTML5 standartlarında yazıldığını söyler -->
+<html lang="tr">
+<head>
+  <!-- Türkçe karakterlerin (ş, ğ, ü, ö, ç, ı) bozuk çıkmaması için karakter kodlaması -->
+  <meta charset="UTF-8">
+  <!-- Sitenin telefon ve tablet ekranlarına göre otomatik ölçeklenmesi için gerekli ayar -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Tarayıcı sekmesinde görünecek sayfa başlığı -->
+  <title>Sağlık Rehberi - Patibesin</title>
+  
+  <!-- Google Fonts sunucularına önceden bağlanarak yazı tiplerinin hızlı açılmasını sağlar -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Tasarımda kullandığımız DM Sans (düz metinler) ve Manrope (başlıklar) fontlarını sayfaya çeker -->
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Sitenin tüm renk ve yerleşim kurallarını tutan ortak style.css dosyamızı bağlıyoruz -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ==================== ÜST MENÜ (NAVBAR) ==================== -->
+  <!-- Sayfa aşağı kaydırılsa bile üstte yapışık kalan menü çubuğu -->
+  <header class="ust-menu">
+    <!-- İçeriği ortalayan ve logo, linkler, butonu yan yana dizen kapsayıcı -->
+    <div class="kapsayici menu-ic">
+      
+      <!-- Tıklanınca ana sayfaya (index.html) götüren marka logosu -->
+      <a href="index.html" class="logo">
+        <span class="logo-ikon">🐾</span>
+        <!-- "besin" kelimesini turuncu yapmak için ayrı bir span etiketi kullandık -->
+        <span>pati<span class="turuncu-yazi">besin</span></span>
+      </a>
+
+      <!-- Diğer sayfalara geçiş linkleri ("aktif" sınıfı Sağlık sayfasında olduğumuz için burada) -->
+      <nav class="linkler">
+        <a href="index.html">Ana Sayfa</a>
+        <a href="beslenme.html">Beslenme</a>
+        <a href="saglik.html" class="aktif">Sağlık</a>
+        <a href="bakim.html">Bakım</a>
+        <a href="dostunu-tanit.html">Dostunu Tanıt</a>
+        <a href="iletisim.html">İletişim</a>
+      </nav>
+
+      <!-- Sağ üst köşedeki yeşil profil oluşturma butonu -->
+      <a href="dostunu-tanit.html" class="buton yesil-buton">Profil Oluştur →</a>
+    </div>
+  </header>
+
+  <!-- ==================== ALT SAYFA GİRİŞ ALANI ==================== -->
+  <!-- Sayfanın konusunu özetleyen hafif koyu krem renkli üst vitrin şeridi -->
+  <section class="alt-sayfa-giris">
+    <div class="kapsayici alt-giris-ic">
+      <!-- Sol taraftaki kategori etiketi, ana başlık ve açıklama metni -->
+      <div>
+        <span class="ust-etiket">SAĞLIK REHBERİ</span>
+        <h1>İyi gözlem, erken önlem, sağlıklı patiler</h1>
+        <p>Belirtileri tanımaktan koruyucu sağlık uygulamalarına kadar güvenilir yol haritanız.</p>
+      </div>
+      <!-- Sağ taraftaki organik şekilli büyük kalkan ikonu -->
+      <div class="alt-giris-ikon">🛡️</div>
+    </div>
+  </section>
+
+  <!-- ==================== 4'LÜ SAĞLIK KARTLARI ==================== -->
+  <section class="kapsayici bolum-bosluk">
+    <!-- 4 kartı yan yana eşit sütunlar halinde dizen ızgara (grid) yapısı -->
+    <div class="dortlu-izgara">
+      
+      <!-- 01: Hastalıklar Kartı -->
+      <article class="beyaz-kart saglik-karti">
+        <!-- Sağ üst köşede silik duran büyük sıra numarası -->
+        <span class="kart-numara">01</span>
+        <!-- Sol üstteki yeşil kalp ikon kutusu -->
+        <div class="ikon-kutusu yesil-kutu">♡</div>
+        <h3>Hastalıklar</h3>
+        <p>Sık görülen hastalıkları ve erken belirtilerini tanıyın.</p>
+        <!-- Kartın en altındaki ince çizgiyle ayrılmış konu sayısı ve yuvarlak ok butonu -->
+        <div class="kart-alt-satir">
+          <span>24 konu</span>
+          <a href="#" class="yuvarlak-ok">→</a>
+        </div>
+      </article>
+
+      <!-- 02: Aşı Takvimi Kartı -->
+      <article class="beyaz-kart saglik-karti">
+        <!-- Sağ üst köşedeki büyük silik sıra numarası -->
+        <span class="kart-numara">02</span>
+        <!-- Sol üstteki yeşil takvim ikon kutusu -->
+        <div class="ikon-kutusu yesil-kutu">📅</div>
+        <h3>Aşı Takvimi</h3>
+        <p>Yaşa özel temel ve tekrar aşılarını takip edin.</p>
+        <!-- Alt bilgi satırı -->
+        <div class="kart-alt-satir">
+          <span>12 takvim</span>
+          <a href="#" class="yuvarlak-ok">→</a>
+        </div>
+      </article>
+
+      <!-- 03: Parazit Koruması Kartı -->
+      <article class="beyaz-kart saglik-karti">
+        <!-- Sağ üst köşedeki büyük silik sıra numarası -->
+        <span class="kart-numara">03</span>
+        <!-- Sol üstteki yeşil kalkan ikon kutusu -->
+        <div class="ikon-kutusu yesil-kutu">🛡️</div>
+        <h3>Parazit Koruması</h3>
+        <p>İç ve dış parazitlere karşı etkili korunma yolları.</p>
+        <!-- Alt bilgi satırı -->
+        <div class="kart-alt-satir">
+          <span>8 rehber</span>
+          <a href="#" class="yuvarlak-ok">→</a>
+        </div>
+      </article>
+
+      <!-- 04: Sağlık Belirtileri Kartı -->
+      <article class="beyaz-kart saglik-karti">
+        <!-- Sağ üst köşedeki büyük silik sıra numarası -->
+        <span class="kart-numara">04</span>
+        <!-- Sol üstteki yeşil parıltı ikon kutusu -->
+        <div class="ikon-kutusu yesil-kutu">✨</div>
+        <h3>Sağlık Belirtileri</h3>
+        <p>Davranış ve fiziksel değişimleri doğru yorumlayın.</p>
+        <!-- Alt bilgi satırı -->
+        <div class="kart-alt-satir">
+          <span>18 belirti</span>
+          <a href="#" class="yuvarlak-ok">→</a>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ==================== ACİL DURUM BELİRTİLERİ KUTUSU ==================== -->
+  <!-- Dikkat çekmesi için koyu orman yeşili arka planlı acil veteriner uyarı paneli -->
+  <section class="kapsayici">
+    <div class="acil-kutu">
+      <!-- Sol tarafta başlık, sağ tarafta 2x2 belirti listesini yan yana hizalayan üst alan -->
+      <div class="acil-ust">
+        <div>
+          <span class="ust-etiket acik-turuncu">NE ZAMAN VETERİNERE?</span>
+          <h2>Bu belirtileri bekletmeyin</h2>
+        </div>
+        <!-- 4 kritik acil durum belirtisi -->
+        <div class="belirti-listesi">
+          <span>✓ Nefes almada güçlük</span>
+          <span>✓ 24 saati aşan iştahsızlık</span>
+          <span>✓ Tekrarlayan kusma</span>
+          <span>✓ Ani davranış değişimi</span>
+        </div>
+      </div>
+      <!-- En alttaki ince çizgiyle ayrılmış tıbbi sorumluluk uyarısı -->
+      <p class="acil-uyari">Bu içerikler bilgilendirme amaçlıdır. Acil durumda veteriner hekiminize başvurun.</p>
+    </div>
+  </section>
+
+  <!-- ==================== EN ALT BÖLÜM (FOOTER) ==================== -->
+  <!-- Sayfanın en altındaki koyu orman yeşili bilgi alanı -->
+  <footer class="alt-bolum">
+    <div class="kapsayici">
+      <!-- İçeriği 4 sütuna bölen ızgara yapısı -->
+      <div class="footer-izgara">
+        
+        <!-- 1. Sütun: Beyaz logo, kısa açıklama ve sosyal medya kutucukları -->
+        <div>
+          <a href="index.html" class="logo beyaz-logo">
+            <span class="logo-ikon">🐾</span>
+            <span>pati<span class="turuncu-yazi">besin</span></span>
+          </a>
+          <p class="footer-aciklama">Minik dostların sağlıklı, mutlu ve uzun bir yaşam sürmesi için güvenilir rehberin.</p>
+          <!-- Sosyal medya ikon linkleri -->
+          <div class="sosyal-ikonlar">
+            <a href="#">ig</a>
+            <a href="#">f</a>
+            <a href="#">▶</a>
+          </div>
+        </div>
+
+        <!-- 2. Sütun: Rehber sayfalarının hızlı geçiş linkleri -->
+        <div class="footer-kolon">
+          <h4>Keşfet</h4>
+          <a href="beslenme.html">Beslenme</a>
+          <a href="saglik.html">Sağlık</a>
+          <a href="bakim.html">Bakım</a>
+        </div>
+
+        <!-- 3. Sütun: Kurumsal sayfa linkleri -->
+        <div class="footer-kolon">
+          <h4>Patibesin</h4>
+          <a href="dostunu-tanit.html">Dostunu Tanıt</a>
+          <a href="iletisim.html">İletişim</a>
+          <a href="iletisim.html">Hakkımızda</a>
+        </div>
+
+        <!-- 4. Sütun: E-posta bülteni kayıt formu -->
+        <div class="footer-kolon">
+          <h4>Pati postası</h4>
+          <p class="footer-aciklama">Yeni rehberlerden ve bakım önerilerinden haberdar ol.</p>
+          <!-- Yan yana duran e-posta giriş kutusu ve turuncu gönder butonu -->
+          <form class="bulten-form">
+            <input type="email" placeholder="E-posta adresin" required>
+            <button type="submit">→</button>
+          </form>
+        </div>
+
+      </div>
+
+      <!-- En alttaki ince çizgi ve telif hakkı satırı -->
+      <div class="telif-satiri">
+        <span>© 2025 Patibesin. Tüm hakları saklıdır.</span>
+        <!-- Gizlilik ve kullanım koşulları linkleri -->
+        <div>
+          <a href="#">Gizlilik</a>
+          <a href="#">Kullanım Koşulları</a>
+        </div>
+        <span>Sevgiyle, patiler için hazırlandı.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>

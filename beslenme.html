@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <!-- Türkçe karakterlerin (ş, ğ, ü, ö, ç, ı) sorunsuz görünmesi için karakter seti -->
+  <meta charset="UTF-8">
+  <!-- Sitenin telefon ve tablet ekranlarına göre boyutlanması için ayar -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Tarayıcı sekmesinde görünecek sayfa başlığı -->
+  <title>Beslenme Rehberi - Patibesin</title>
+  
+  <!-- Tasarımda kullandığımız özel yazı tiplerini (DM Sans ve Manrope) Google Fonts'tan çekiyoruz -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Ortak tasarım dosyamız olan style.css'i bu sayfaya bağlıyoruz -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ==================== ÜST MENÜ (NAVBAR) ==================== -->
+  <!-- Sayfayı aşağı kaydırsak bile üstte sabit kalan menü çubuğu -->
+  <header class="ust-menu">
+    <div class="kapsayici menu-ic">
+      
+      <!-- Tıklanınca ana sayfaya (index.html) götüren marka logosu -->
+      <a href="index.html" class="logo">
+        <span class="logo-ikon">🐾</span>
+        <span>pati<span class="turuncu-yazi">besin</span></span>
+      </a>
+
+      <!-- Diğer sayfalara geçiş linkleri (Şu an Beslenme'de olduğumuz için "aktif" sınıfını ona verdik) -->
+      <nav class="linkler">
+        <a href="index.html">Ana Sayfa</a>
+        <a href="beslenme.html" class="aktif">Beslenme</a>
+        <a href="saglik.html">Sağlık</a>
+        <a href="bakim.html">Bakım</a>
+        <a href="dostunu-tanit.html">Dostunu Tanıt</a>
+        <a href="iletisim.html">İletişim</a>
+      </nav>
+
+      <!-- Sağ üstteki yeşil profil oluşturma butonu -->
+      <a href="dostunu-tanit.html" class="buton yesil-buton">Profil Oluştur →</a>
+    </div>
+  </header>
+
+  <!-- ==================== ALT SAYFA GİRİŞ ALANI ==================== -->
+  <!-- Sayfanın konusunu özetleyen hafif koyu krem renkli üst vitrin -->
+  <section class="alt-sayfa-giris">
+    <div class="kapsayici alt-giris-ic">
+      <!-- Sol taraftaki kategori etiketi, ana başlık ve açıklama -->
+      <div>
+        <span class="ust-etiket">BESLENME REHBERİ</span>
+        <h1>Her öğünde sağlık, her lokmada mutluluk</h1>
+        <p>Dostunuzun yaşam evresine ve ihtiyaçlarına uygun, bilimsel temelli beslenme bilgileri.</p>
+      </div>
+      <!-- Sağ taraftaki organik şekilli büyük mama kabı ikonu -->
+      <div class="alt-giris-ikon">🍲</div>
+    </div>
+  </section>
+
+  <!-- ==================== KEDİ / KÖPEK SEÇİMİ VE KARTLAR ==================== -->
+  <section class="kapsayici bolum-bosluk">
+    
+    <!-- Tıklanınca aşağıdaki JavaScript fonksiyonunu çalıştıran Kedi / Köpek butonları -->
+    <div class="tur-secici">
+      <button id="btn-kedi" class="aktif" onclick="turDegistir('kedi')">Kedi Beslenmesi</button>
+      <button id="btn-kopek" onclick="turDegistir('kopek')">Köpek Beslenmesi</button>
+    </div>
+
+    <!-- ==================== 1. GRUP: KEDİ BESLENMESİ KARTLARI ==================== -->
+    <!-- Sayfa ilk açıldığında bu bölüm görünür halde gelir -->
+    <div id="kedi-kartlari" class="uclu-izgara">
+      
+      <!-- 1. Kedi Kartı: Yaşa Göre Beslenme -->
+      <article class="beyaz-kart">
+        <div class="ikon-kutusu turuncu-kutu">📅</div>
+        <h3>Yaşa Göre Beslenme</h3>
+        <p>Yavru, yetişkin ve yaşlı kedinizin değişen enerji ve besin ihtiyaçlarını öğrenin.</p>
+        <ul class="madde-listesi">
+          <li><span class="tik-ikon">✓</span> Yavru döneminde hızlı büyüme desteği</li>
+          <li><span class="tik-ikon">✓</span> Kısırlaştırılmış kedilerde kilo dengesi</li>
+          <li><span class="tik-ikon">✓</span> İleri yaşta böbrek ve sindirim desteği</li>
+        </ul>
+        <a href="#" class="yesil-link">Detaylı rehber →</a>
+      </article>
+
+      <!-- 2. Kedi Kartı: Sağlıklı Mama Seçimi -->
+      <article class="beyaz-kart">
+        <div class="ikon-kutusu turuncu-kutu">🍲</div>
+        <h3>Sağlıklı Mama Seçimi</h3>
+        <p>İçerik etiketlerini doğru okuyun, kediniz için en uygun mama türünü güvenle seçin.</p>
+        <ul class="madde-listesi">
+          <li><span class="tik-ikon">✓</span> İlk bileşen kaliteli hayvansal protein olmalı</li>
+          <li><span class="tik-ikon">✓</span> Yeterli taurin ve omega yağ asitleri</li>
+          <li><span class="tik-ikon">✓</span> Yaş ve kuru mama dengesini koruyun</li>
+        </ul>
+        <a href="#" class="yesil-link">Detaylı rehber →</a>
+      </article>
+
+      <!-- 3. Kedi Kartı: Zararlı Yiyecekler -->
+      <article class="beyaz-kart">
+        <div class="ikon-kutusu turuncu-kutu">🛡️</div>
+        <h3>Zararlı Yiyecekler</h3>
+        <p>Evimizde sık bulunan fakat kediler için zehirli olabilen tehlikeli gıdaları tanıyın.</p>
+        <ul class="madde-listesi">
+          <li><span class="tik-ikon">✓</span> Çikolata, soğan ve sarımsak</li>
+          <li><span class="tik-ikon">✓</span> Üzüm, kuru üzüm ve avokado</li>
+          <li><span class="tik-ikon">✓</span> İnek sütü ve çiğ hamur ürünleri</li>
+        </ul>
+        <a href="#" class="yesil-link">Detaylı rehber →</a>
+      </article>
+
+    </div>
+
+    <!-- ==================== 2. GRUP: KÖPEK BESLENMESİ KARTLARI ==================== -->
+    <!-- Başlangıçta gizlidir (display: none); "Köpek Beslenmesi" butonuna basınca görünür olur -->
+    <div id="kopek-kartlari" class="uclu-izgara" style="display: none;">
+      
+      <!-- 1. Köpek Kartı: Yaşa ve Irka Göre Beslenme -->
+      <article class="beyaz-kart">
+        <div class="ikon-kutusu turuncu-kutu">📅</div>
+        <h3>Yaşa ve Irka Göre Beslenme</h3>
+        <p>Küçük, orta ve büyük ırk köpeklerin yaşam evrelerine göre değişen kalori ihtiyaçları.</p>
+        <ul class="madde-listesi">
+          <li><span class="tik-ikon">✓</span> Yavrulukta kemik ve kas gelişimi</li>
+          <li><span class="tik-ikon">✓</span> Yetişkinlikte aktiviteye uygun porsiyon</li>
+          <li><span class="tik-ikon">✓</span> Yaşlı köpeklerde eklem ve kalp desteği</li>
+        </ul>
+        <a href="#" class="yesil-link">Detaylı rehber →</a>
+      </article>
+
+      <!-- 2. Köpek Kartı: Sağlıklı Mama Seçimi -->
+      <article class="beyaz-kart">
+        <div class="ikon-kutusu turuncu-kutu">🍲</div>
+        <h3>Sağlıklı Mama Seçimi</h3>
+        <p>Köpeğinizin sindirim yapısına ve alerji durumuna en uygun mamayı seçme ipuçları.</p>
+        <ul class="madde-listesi">
+          <li><span class="tik-ikon">✓</span> Gerçek et içeriği yüksek formüller</li>
+          <li><span class="tik-ikon">✓</span> Tane boyutunun çene yapısına uygunluğu</li>
+          <li><span class="tik-ikon">✓</span> Tahıl hassasiyetine göre özel içerikler</li>
+        </ul>
+        <a href="#" class="yesil-link">Detaylı rehber →</a>
+      </article>
+
+      <!-- 3. Köpek Kartı: Zararlı Yiyecekler -->
+      <article class="beyaz-kart">
+        <div class="ikon-kutusu turuncu-kutu">🛡️</div>
+        <h3>Zararlı Yiyecekler</h3>
+        <p>Sofradan verilmemesi gereken ve köpek sağlığını ciddi tehlikeye atan gıdalar.</p>
+        <ul class="madde-listesi">
+          <li><span class="tik-ikon">✓</span> Çikolata, kafein ve ksilitol</li>
+          <li><span class="tik-ikon">✓</span> Üzüm, kuru üzüm ve makadamya fındığı</li>
+          <li><span class="tik-ikon">✓</span> Pişmiş tavuk kemikleri ve aşırı tuz</li>
+        </ul>
+        <a href="#" class="yesil-link">Detaylı rehber →</a>
+      </article>
+
+    </div>
+
+  </section>
+
+  <!-- ==================== GÜNÜN BESLENME NOTU ==================== -->
+  <!-- Sayfa altındaki açık yeşil ipucu kutusu -->
+  <section class="kapsayici">
+    <div class="bilgi-seridi">
+      <!-- Sol taraftaki yeşil kalp ikonu -->
+      <div class="ikon-kutusu yesil-kutu">♡</div>
+      <!-- Sağ taraftaki başlık ve ipucu metni -->
+      <div>
+        <strong>Günün beslenme notu</strong>
+        <p id="beslenme-notu">Mama değişikliklerini sindirim sistemini korumak için 7–10 güne yayarak, eski ve yeni mamayı kademeli karıştırarak yapın.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== EN ALT BÖLÜM (FOOTER) ==================== -->
+  <footer class="alt-bolum">
+    <div class="kapsayici">
+      <!-- 4 sütunlu alt bilgi ızgarası -->
+      <div class="footer-izgara">
+        
+        <!-- 1. Sütun: Beyaz logo, kısa açıklama ve sosyal medya butonları -->
+        <div>
+          <a href="index.html" class="logo beyaz-logo">
+            <span class="logo-ikon">🐾</span>
+            <span>pati<span class="turuncu-yazi">besin</span></span>
+          </a>
+          <p class="footer-aciklama">Minik dostların sağlıklı, mutlu ve uzun bir yaşam sürmesi için güvenilir rehberin.</p>
+          <div class="sosyal-ikonlar"><a href="#">ig</a><a href="#">f</a><a href="#">▶</a></div>
+        </div>
+
+        <!-- 2. Sütun: Rehber sayfalarının hızlı linkleri -->
+        <div class="footer-kolon">
+          <h4>Keşfet</h4>
+          <a href="beslenme.html">Beslenme</a>
+          <a href="saglik.html">Sağlık</a>
+          <a href="bakim.html">Bakım</a>
+        </div>
+
+        <!-- 3. Sütun: Kurumsal sayfa linkleri -->
+        <div class="footer-kolon">
+          <h4>Patibesin</h4>
+          <a href="dostunu-tanit.html">Dostunu Tanıt</a>
+          <a href="iletisim.html">İletişim</a>
+          <a href="iletisim.html">Hakkımızda</a>
+        </div>
+
+        <!-- 4. Sütun: E-posta bülteni abonelik kutusu -->
+        <div class="footer-kolon">
+          <h4>Pati postası</h4>
+          <p class="footer-aciklama">Yeni rehberlerden ve bakım önerilerinden haberdar ol.</p>
+          <form class="bulten-form">
+            <input type="email" placeholder="E-posta adresin" required>
+            <button type="submit">→</button>
+          </form>
+        </div>
+
+      </div>
+
+      <!-- En alttaki telif hakkı ve yasal linkler satırı -->
+      <div class="telif-satiri">
+        <span>© 2025 Patibesin. Tüm hakları saklıdır.</span>
+        <div><a href="#">Gizlilik</a><a href="#">Kullanım Koşulları</a></div>
+        <span>Sevgiyle, patiler için hazırlandı.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== KEDİ / KÖPEK SEKME GEÇİŞ KODU (JAVASCRIPT) ==================== -->
+  <script>
+    // Üstteki Kedi veya Köpek butonuna tıklandığında çalışan basit fonksiyon
+    function turDegistir(secilenTur) {
+      // HTML'deki kart gruplarını ve butonları buluyoruz
+      var kediKutulari = document.getElementById('kedi-kartlari');
+      var kopekKutulari = document.getElementById('kopek-kartlari');
+      var kediButonu = document.getElementById('btn-kedi');
+      var kopekButonu = document.getElementById('btn-kopek');
+      var notMetni = document.getElementById('beslenme-notu');
+
+      // Eğer kullanıcı "Köpek Beslenmesi" butonuna bastıysa:
+      if (secilenTur === 'kopek') {
+        kediKutulari.style.display = 'none';   // Kedi kartlarını gizle
+        kopekKutulari.style.display = 'grid';  // Köpek kartlarını göster
+        kopekButonu.classList.add('aktif');    // Köpek butonunu yeşil yap
+        kediButonu.classList.remove('aktif');  // Kedi butonunun yeşilini kaldır
+        notMetni.textContent = 'Köpeklerde mide dönmesi riskini önlemek için yemekten hemen sonra yoğun egzersiz yaptırmaktan kaçının ve günlük öğünü ikiye bölün.';
+      } 
+      // Eğer kullanıcı "Kedi Beslenmesi" butonuna bastıysa:
+      else {
+        kopekKutulari.style.display = 'none';  // Köpek kartlarını gizle
+        kediKutulari.style.display = 'grid';   // Kedi kartlarını göster
+        kediButonu.classList.add('aktif');     // Kedi butonunu yeşil yap
+        kopekButonu.classList.remove('aktif'); // Köpek butonunun yeşilini kaldır
+        notMetni.textContent = 'Mama değişikliklerini sindirim sistemini korumak için 7–10 güne yayarak, eski ve yeni mamayı kademeli karıştırarak yapın.';
+      }
+    }
+  </script>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
